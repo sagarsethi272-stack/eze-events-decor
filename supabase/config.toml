@@ -1,0 +1,9 @@
+# Supabase Edge Functions configuration
+# Guest & signed-in customers can initiate and verify Razorpay payments;
+# server-side functions verify booking records in Postgres and Razorpay HMAC-SHA256 signatures.
+
+[functions.create-payment-order]
+verify_jwt = false
+
+[functions.verify-payment]
+verify_jwt = false
