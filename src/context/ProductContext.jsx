@@ -41,6 +41,17 @@ function isUuid(value) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value || ''));
 }
 
+function deterministicPrice15kTo50k(seedStr) {
+  const text = String(seedStr || 'eze-decor');
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const steps = (hash >>> 0) % 71; // 0..70 * 500 = 0..35,000 -> ₹15,000..₹50,000
+  return 15000 + steps * 500;
+}
+
 function normalizeProductRecord(raw, categories, priceOverrides = {}, dbCategoryById = new Map()) {
   const dbCat = raw.category_id ? dbCategoryById.get(String(raw.category_id)) : null;
   const dbCatSlug = dbCat?.slug ? String(dbCat.slug).trim().toLowerCase() : '';
@@ -72,11 +83,11 @@ function normalizeProductRecord(raw, categories, priceOverrides = {}, dbCategory
       : null;
 
   const resolvedPrice =
-    overridePrice !== null && Number.isFinite(overridePrice) && overridePrice >= 0
+    overridePrice !== null && Number.isFinite(overridePrice) && overridePrice > 0
       ? overridePrice
       : Number(raw.price) > 0
       ? Number(raw.price)
-      : 0;
+      : deterministicPrice15kTo50k(`${raw.id || ''}-${raw.name || ''}`);
 
   const fallbackImg = cat?.image_url || '/images/hero-royal-celebration.jpg';
   const displayImg = resolveProductDisplayImage(raw.image_url, fallbackImg);

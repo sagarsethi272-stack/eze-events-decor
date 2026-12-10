@@ -113,9 +113,8 @@ export default function PortalNotificationsPanel({
 
           {notifications.length === 0 ? (
             <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--eze-muted)' }}>
-              No notifications yet. Once you run <code>supabase/notifications_and_connect.sql</code>{' '}
-              in Supabase SQL Editor, every work assignment, vendor confirmation, payout, and new
-              booking will push here in real time.
+              No notifications yet. New customer bookings, vendor work confirmations, payouts, and
+              payment updates will appear here automatically in real time.
             </p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

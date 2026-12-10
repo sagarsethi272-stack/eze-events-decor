@@ -2057,10 +2057,9 @@ export default function Admin() {
                       fontSize: '0.88rem',
                     }}
                   >
-                    <strong>No security audit events recorded yet.</strong> Run{' '}
-                    <code>supabase/security_hardening.sql</code> once in your Supabase SQL Editor to activate
-                    automatic PostgreSQL audit logging &amp; anti-tampering protection for all payment, salary,
-                    and bank/UPI actions.
+                    <strong>No security audit events recorded yet.</strong> All future customer
+                    payment confirmations, vendor salary/event payouts, and bank/UPI verifications
+                    will automatically be logged here for owner review.
                   </div>
                 ) : (
                   <div className="data-table-wrap">

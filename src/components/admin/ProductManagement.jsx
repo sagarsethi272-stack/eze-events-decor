@@ -38,7 +38,7 @@ const QUICK_PRICE_PRESETS = [
   { label: '₹30,000', value: 30000 },
   { label: '₹35,000', value: 35000 },
   { label: '₹40,000', value: 40000 },
-  { label: 'Enquiry (₹0)', value: 0 },
+  { label: '₹50,000', value: 50000 },
 ];
 
 export default function ProductManagement({ onOpenQueue = null }) {
@@ -238,9 +238,9 @@ export default function ProductManagement({ onOpenQueue = null }) {
   const handleRandomizePrices15kTo40k = async () => {
     if (filteredProducts.length === 0) return;
     setBulkBusy(true);
-    // Clean ₹500 step prices between ₹15,000 and ₹40,000
+    // Clean ₹500 step prices between ₹15,000 and ₹50,000
     const entries = filteredProducts.map((p) => {
-      const steps = Math.floor(Math.random() * 51); // 0..50 * 500 = 0..25000
+      const steps = Math.floor(Math.random() * 71); // 0..70 * 500 = 0..35000 -> 15000..50000
       return { id: p.id, price: 15000 + steps * 500 };
     });
     const { error } = await bulkSetProductPrices(entries);
@@ -249,7 +249,7 @@ export default function ProductManagement({ onOpenQueue = null }) {
       setRowPrices({});
       setFeedback({
         type: 'ok',
-        text: `Updated ${filteredProducts.length} products with randomized INR prices between ₹15,000 and ₹40,000!`,
+        text: `Updated ${filteredProducts.length} products with randomized INR prices between ₹15,000 and ₹50,000!`,
       });
     }
     setBulkBusy(false);
@@ -332,7 +332,7 @@ export default function ProductManagement({ onOpenQueue = null }) {
             </h2>
             <p style={{ margin: '4px 0 0', fontSize: '0.83rem', color: 'var(--eze-muted)' }}>
               Edit any single product&apos;s price inline in the table below, or apply bulk / randomized
-              ₹15,000–₹40,000 pricing across filtered decorations. Set ₹0 to display &ldquo;Price on enquiry&rdquo;.
+              ₹15,000–₹50,000 pricing across filtered decorations.
             </p>
           </div>
 
@@ -361,7 +361,7 @@ export default function ProductManagement({ onOpenQueue = null }) {
               onClick={handleRandomizePrices15kTo40k}
             >
               <Shuffle size={14} />
-              Randomize ₹15k–₹40k
+              Randomize ₹15k–₹50k
             </button>
             {dataSource !== 'supabase' && (
               <button
