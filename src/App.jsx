@@ -8,6 +8,7 @@ import StorefrontHeader from './components/StorefrontHeader';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ProtectedRoute from './components/ProtectedRoute';
+import RouteSeoManager from './components/RouteSeoManager';
 
 import HomePage from './pages/HomePage';
 import CategoriesPage from './pages/CategoriesPage';
@@ -42,6 +43,7 @@ export default function App() {
         <ProductProvider>
           <CartProvider>
             <ScrollToTop />
+            <RouteSeoManager />
             <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
               <StorefrontHeader />
               <div style={{ flex: 1 }}>
